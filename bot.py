@@ -345,4 +345,21 @@ class RockstarBot(discord.Client):
         return embed
 
 
-def _env_ids(name
+def _env_ids(name: str) -> list[int]:
+    raw = os.environ.get(name, "").replace(",", " ")
+    out: list[int] = []
+    for part in raw.split():
+        try:
+            out.append(int(part))
+        except ValueError:
+            print(f"Ignoring non-numeric value in {name}: {part!r}", file=sys.stderr)
+    return out
+
+
+def main() -> None:
+    config = load_config()
+    RockstarBot(config).run(config.token)
+
+
+if __name__ == "__main__":
+    main()
